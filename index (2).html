@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Hábitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, médico, quiet luxury — como um pós-consulta escrito à mão pela médica
+   IDEA: um envelope lacrado de consultório; as 5 respostas são a chave que abre o guia
+   PICTURE: lacre com monograma "mg" + anel de progresso que fecha a cada resposta
+   COLOUR and TYPE: bordô #6B2E3A dominante, off-white/pérola de fundo, manteiga só no detalhe; Instrument Serif + Manrope
+   LAYOUT: uma coluna calma, uma pergunta por tela; depois o guia em seções com rastreador de 7 dias */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f2ec,#1d1215);--card:light-dark(#fffdf9,#2a1a1e);--ink:light-dark(#2b1d20,#f3e9e2);
+--soft:light-dark(#6f5e5a,#c9b7b0);--wine:light-dark(#6B2E3A,#d9a3ad);--wineBg:#6B2E3A;--beige:light-dark(#e9ddd0,#3a262b);
+--butter:#f1df9e;--line:light-dark(#e4d7cb,#43302f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,40px)}h3{font-size:24px}
+em{font-style:italic}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.seal{width:46px;height:46px;flex:none}
+.brand small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
+.brand b{font-weight:600}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--wineBg);color:#fbf3ea;font:600 16px Manrope,sans-serif;padding:15px 28px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,.opt:focus-visible,input:focus-visible,.ghost:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.btn[disabled]{opacity:.4;cursor:default;transform:none}
+.ghost{background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+input[type=text]{width:100%;font:16px Manrope,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+label.lb{display:block;font-weight:600;font-size:15px;margin:22px 0 8px}
+.hero{display:grid;gap:26px}
+.envelope{background:var(--wineBg);color:#f7ede4;border-radius:24px;padding:34px 28px;position:relative;overflow:hidden}
+.envelope p{color:#e8d6cf;margin:12px 0 0;max-width:46ch}
+.envelope svg.big{position:absolute;right:-30px;bottom:-30px;width:170px;opacity:.16}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--soft);font-size:15px}
+.list li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--butter);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 1px var(--wine)}
+/* quiz */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.ring{width:58px;height:58px;flex:none}
+.ring circle{fill:none;stroke-width:4}
+.qnum{font-size:14px;color:var(--soft)}
+.opts{display:grid;gap:12px;margin:26px 0}
+.opt{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:60px;font:500 16px/1.4 Manrope,sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .15s,background .15s}
+.opt span.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
+.opt[aria-checked=true]{border-color:var(--wine);background:light-dark(#f4e8e4,#3a2228)}
+.opt[aria-checked=true] span.dot{border-color:var(--wine);background:var(--wine)}
+.opt[aria-checked=true] span.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--butter)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fade{animation:in .45s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.btn{transition:none}}
+/* guia */
+.unlock{text-align:center;padding:10px 0 6px}
+.unlock .seal{width:84px;height:84px;margin:0 auto 18px}
+.unlock p{color:var(--soft);max-width:48ch;margin:14px auto 0}
+.focus{display:grid;gap:12px;margin:30px 0 8px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fc .tag{font-size:13px;font-weight:600;color:var(--wine)}
+.fc p{margin:6px 0 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:26px 0 4px}
+.toc a{flex:none;font-size:14px;font-weight:600;color:var(--wine);text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px;background:var(--card)}
+section.g{border-top:1px solid var(--line);padding:34px 0 8px}
+section.g h2 em{color:var(--wine)}
+section.g p.lead{color:var(--soft);margin:10px 0 18px}
+.tips{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:t}
+.tips li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.tips li::before{counter-increment:t;content:counter(t);font-family:"Instrument Serif",serif;font-size:26px;line-height:1;color:var(--wine)}
+.tips b{display:block;font-weight:600}
+.tips span{color:var(--soft);font-size:15px}
+.night{background:var(--wineBg);color:#f3e6de;border-radius:20px;padding:22px 22px;margin:20px 0}
+.night h3{color:#fff}
+.sched{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.sched li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:15px}
+.sched time{font-family:"Instrument Serif",serif;font-size:22px;line-height:1.1;color:var(--butter);white-space:nowrap}
+.plate{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin:18px 0}
+.plate svg{width:150px;height:150px}
+.legend{display:grid;gap:8px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.tracker{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.tracker th,.tracker td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.tracker th:first-child,.tracker td:first-child{text-align:left;font-weight:500}
+.tracker input{width:22px;height:22px;accent-color:#6B2E3A;cursor:pointer}
+.cta{background:var(--beige);border-radius:24px;padding:30px 26px;margin:38px 0 10px}
+.cta p{margin:10px 0 20px;color:var(--soft)}
+.fine{font-size:13px;color:var(--soft);margin-top:30px;line-height:1.5}
+@media(max-width:600px){.plate{grid-template-columns:1fr;justify-items:center}.sched li{grid-template-columns:80px minmax(0,1fr)}.tracker{font-size:13px}.tracker th,.tracker td{padding:7px 2px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#6B2E3A"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#f1df9e" stroke-width="1"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="#f1df9e" stroke-width=".5" opacity=".6"/>
+    <text x="50" y="61" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="36" fill="#f7ede4">mg</text>
+  </symbol>
+</svg>
+
+<form name="respostas" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="respostas">
+  <input name="bot-field">
+  <input name="nome"><input name="sono"><input name="acordar">
+  <input name="comida"><input name="movimento"><input name="objetivo"><input name="focos">
+</form>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+{
+const PHONE='5521998110807';
+const Q=[
+ {k:'sono',t:'Quantas horas você costuma dormir por noite?',o:['Menos de 5 horas','Entre 5 e 6 horas','Entre 7 e 8 horas','Mais de 9 horas']},
+ {k:'acordar',t:'Como você costuma se sentir ao acordar?',o:['Descansada e com energia','Ok, mas preciso de café pra funcionar','Cansada quase todos os dias','Acordo várias vezes durante a noite']},
+ {k:'comida',t:'Como está a sua relação com a comida hoje?',o:['Tranquila, como bem na maior parte do tempo','Como por ansiedade ou emoção com frequência','Belisco o dia todo, sem horários','Fico muitas horas sem comer e depois exagero']},
+ {k:'mov',t:'Com que frequência você se movimenta ou treina?',o:['4 vezes ou mais por semana','2 a 3 vezes por semana','1 vez por semana ou menos','Quase nunca']},
+ {k:'obj',t:'Qual é o seu principal objetivo neste momento?',o:['Emagrecer com saúde','Ter mais energia e disposição','Dormir melhor','Entender meus hormônios']}
+];
+const app=document.getElementById('app');
+let st={name:'',i:-1,a:[null,null,null,null,null],sent:false};
+try{const s=JSON.parse(localStorage.getItem('mg-habitos')||'null');if(s&&Array.isArray(s.a))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('mg-habitos',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seal=c=>`<svg class="${c||'seal'}" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>`;
+const brand=`<div class="brand">${seal()}<div><b>Dra. Manuela Guerra</b><small>emagrecimento &amp; saúde hormonal</small></div></div>`;
+
+function intro(){
+ app.innerHTML=`<div class="fade">${brand}
+ <div class="hero">
+  <div class="envelope">${seal('big')}
+   <h1>Seu guia de <em>hábitos</em> está lacrado.</h1>
+   <p>Responda 5 perguntas rápidas sobre sono, rotina e relação com a comida e desbloqueie um guia gratuito com dicas práticas para dormir melhor, cuidar da alimentação e criar hábitos que funcionam no seu dia a dia.</p>
+  </div>
+  <ul class="list"><li>Leva cerca de 1 minuto</li><li>Todas as respostas são de múltipla escolha</li><li>No final, você recebe o guia completo e um rastreador de 7 dias</li></ul>
+  <div><label class="lb" for="nm">Como posso te chamar?</label>
+  <input type="text" id="nm" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(st.name)}"></div>
+  <div><button class="btn" id="go">Começar as perguntas →</button></div>
+  <p class="fine" style="margin-top:0">Ao começar, você concorda que suas respostas sejam enviadas à Dra. Manuela Guerra para que ela conheça melhor sua rotina. Usamos esses dados apenas para isso.</p>
+ </div></div>`;
+ document.getElementById('go').onclick=()=>{st.name=document.getElementById('nm').value.trim();st.i=0;save();quiz()};
+}
+
+function quiz(){
+ const q=Q[st.i],n=st.i+1,C=2*Math.PI*25,done=st.a.filter(x=>x!==null).length;
+ app.innerHTML=`<div class="fade">
+ <div class="top"><div><div class="qnum">Pergunta ${n} de 5</div></div>
+  <svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" stroke="var(--line)"/>
+  <circle cx="29" cy="29" r="25" stroke="var(--wine)" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-n/5)}" transform="rotate(-90 29 29)"/>
+  <text x="29" y="35" text-anchor="middle" font-family="Instrument Serif,serif" font-size="18" fill="var(--wine)">${n}/5</text></svg></div>
+ <h2>${q.t}</h2>
+ <div class="opts" role="radiogroup" aria-label="${q.t}">
+ ${q.o.map((o,j)=>`<button class="opt" role="radio" aria-checked="${st.a[st.i]===j}" data-j="${j}"><span class="dot"></span>${o}</button>`).join('')}
+ </div>
+ <div class="nav"><button class="ghost" id="bk">← Voltar</button>
+ <button class="btn" id="nx" ${st.a[st.i]===null?'disabled':''}>${n===5?'Abrir meu guia':'Próxima'} →</button></div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.a[st.i]=+b.dataset.j;save();
+  app.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));
+  const nx=document.getElementById('nx');nx.disabled=false;
+  setTimeout(()=>{if(st.a[st.i]===+b.dataset.j)next()},380)});
+ document.getElementById('nx').onclick=next;
+ document.getElementById('bk').onclick=()=>{st.i--;save();st.i<0?intro():quiz()};
+ window.scrollTo({top:0});
+}
+const W3KEY='c0b8b788-017a-4ad7-b502-033c4f45cd65';
+function send(){
+ const d={nome:st.name||'(sem nome)',
+  sono:Q[0].o[st.a[0]],acordar:Q[1].o[st.a[1]],comida:Q[2].o[st.a[2]],movimento:Q[3].o[st.a[3]],objetivo:Q[4].o[st.a[4]],
+  focos:focusCards().map(f=>f[0]).join(', ')};
+ if(!st.sent){
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'respostas',...d}).toString()})
+   .then(r=>{if(r.ok){st.sent=true;save()}}).catch(()=>{});
+ }
+ if(!st.sw){
+  const msg=`Nome: ${d.nome}\n\nSono: ${d.sono}\nAo acordar: ${d.acordar}\nRelação com a comida: ${d.comida}\nMovimento: ${d.movimento}\nObjetivo: ${d.objetivo}\n\nFocos do guia: ${d.focos}`;
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:W3KEY,subject:'Nova resposta no Guia de Hábitos: '+d.nome,from_name:'Guia de Hábitos',message:msg})})
+   .then(r=>r.json()).then(j=>{if(j&&j.success){st.sw=true;save()}}).catch(()=>{});
+ }
+}
+function next(){if(st.a[st.i]===null)return;st.i++;save();if(st.i>=5){send();guide()}else quiz()}
+
+function focusCards(){
+ const a=st.a,c=[];
+ if(a[0]<=1)c.push(['Sono','Você está dormindo menos do que o corpo precisa. Sono curto aumenta a fome no dia seguinte e dificulta o emagrecimento. Seu primeiro passo é ganhar 30 minutos de sono por noite.']);
+ else if(a[0]===3)c.push(['Sono','Dormir muito e mesmo assim sentir cansaço merece atenção. Vale investigar na consulta, porque alterações hormonais podem estar por trás.']);
+ if(a[1]>=2)c.push(['Qualidade do sono','Acordar cansada ou várias vezes à noite indica sono pouco reparador. Comece pelo ritual noturno da seção de sono.']);
+ if(a[2]===1)c.push(['Fome emocional','Comer por emoção é muito comum e não é falta de força de vontade. Use a pausa dos 10 minutos descrita na seção de alimentação.']);
+ if(a[2]===2)c.push(['Beliscos','Beliscar o dia todo costuma vir de refeições pouco saciantes. Proteína e fibra em cada refeição ajudam a criar horários naturais de fome.']);
+ if(a[2]===3)c.push(['Longos jejuns','Passar muito tempo sem comer costuma levar a exageros depois. Ter um lanche planejado à tarde muda muito o fim do dia.']);
+ if(a[3]>=2)c.push(['Movimento','Comece pequeno: 10 minutos de caminhada após o almoço ou o jantar já melhoram a resposta do corpo à glicose.']);
+ if(!c.length)c.push(['Você está no caminho','Sua base está boa. O ganho agora vem de consistência e de ajustes individuais, que fazemos em consulta.']);
+ return c.slice(0,3);
+}
+
+function guide(){
+ const nm=st.name?esc(st.name):'';
+ const days=['S','T','Q','Q','S','S','D'];
+ const habits=['Dormi 7h ou mais','Telas desligadas 1h antes','Proteína no café da manhã','2 litros de água','Caminhei 10 minutos'];
+ let tr={};try{tr=JSON.parse(localStorage.getItem('mg-tracker')||'{}')}catch(e){}
+ app.innerHTML=`<div class="fade">${brand}
+ <div class="unlock">${seal()}
+  <h1>${nm?nm+', seu':'Seu'} guia foi <em>aberto</em>.</h1>
+  <p>Separei primeiro o que mais merece sua atenção agora, a partir das suas respostas. Logo abaixo está o guia completo para consultar sempre que precisar.</p></div>
+ <div class="focus">${focusCards().map(([t,p])=>`<div class="fc"><div class="tag">Seu foco: ${t}</div><p>${p}</p></div>`).join('')}</div>
+ <nav class="toc" aria-label="Seções do guia"><a href="#sono">Sono</a><a href="#comida">Alimentação</a><a href="#rotina">Rotina</a><a href="#rastreador">Rastreador</a></nav>
+
+ <section class="g" id="sono"><h2>Dormir <em>melhor</em></h2>
+ <p class="lead">O sono regula a fome, a saciedade, o cortisol e a disposição. É a base de qualquer tratamento.</p>
+ <ol class="tips">
+  <li><div><b>Mesmo horário, todos os dias</b><span>Inclusive no fim de semana. Uma diferença de até 1 hora mantém seu relógio biológico estável.</span></div></li>
+  <li><div><b>Luz natural pela manhã</b><span>De 10 a 15 minutos de luz do dia logo cedo ajudam a ter sono na hora certa à noite.</span></div></li>
+  <li><div><b>Café só até as 14h</b><span>A cafeína pode permanecer no corpo por muitas horas e deixar o sono mais leve, mesmo que você consiga adormecer.</span></div></li>
+  <li><div><b>Quarto escuro, silencioso e fresco</b><span>Cortina blackout ou máscara de olhos fazem diferença real.</span></div></li>
+  <li><div><b>Jantar leve, 2 a 3 horas antes de deitar</b><span>Refeições pesadas e álcool à noite fragmentam o sono.</span></div></li>
+ </ol>
+ <div class="night"><h3>Ritual de desaceleração</h3>
+  <ul class="sched">
+   <li><time>-1h30</time><span>Luzes mais baixas e amareladas pela casa.</span></li>
+   <li><time>-1h</time><span>Celular fora do quarto ou no modo noturno, sem redes sociais.</span></li>
+   <li><time>-30 min</time><span>Banho morno, leitura leve ou alongamento.</span></li>
+   <li><time>Na cama</time><span>Respiração 4-7-8: inspire em 4, segure em 7, solte em 8. Repita 4 vezes.</span></li>
+  </ul></div>
+ </section>
+
+ <section class="g" id="comida"><h2>Relação com a <em>comida</em></h2>
+ <p class="lead">Comer bem não é fazer dieta perfeita. É criar refeições que sustentam você até a próxima.</p>
+ <div class="plate">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Prato equilibrado: metade vegetais, um quarto proteína, um quarto carboidrato">
+   <circle cx="50" cy="50" r="48" fill="var(--card)" stroke="var(--line)"/>
+   <path d="M50 50 L50 8 A42 42 0 0 0 50 92 Z" fill="#8a9a6b" opacity=".85"/>
+   <path d="M50 50 L50 8 A42 42 0 0 1 92 50 Z" fill="#6B2E3A"/>
+   <path d="M50 50 L92 50 A42 42 0 0 1 50 92 Z" fill="#e7cf86"/>
+  </svg>
+  <div class="legend"><div><i style="background:#8a9a6b"></i>Metade do prato: vegetais e folhas</div><div><i style="background:#6B2E3A"></i>Um quarto: proteína (ovos, carnes, peixe, leguminosas)</div><div><i style="background:#e7cf86"></i>Um quarto: carboidrato (arroz, batata, raízes)</div></div>
+ </div>
+ <ol class="tips">
+  <li><div><b>Proteína em todas as refeições</b><span>Ela é a maior aliada da saciedade e da preservação de massa muscular.</span></div></li>
+  <li><div><b>A pausa dos 10 minutos</b><span>Bateu vontade fora de hora? Beba água, espere 10 minutos e pergunte: é fome no corpo ou é emoção?</span></div></li>
+  <li><div><b>Coma sentada e sem tela</b><span>Mastigar devagar dá tempo para o sinal de saciedade chegar ao cérebro.</span></div></li>
+  <li><div><b>Planeje o lanche da tarde</b><span>É o horário em que mais acontecem exageros. Ter algo pronto evita decisões no impulso.</span></div></li>
+  <li><div><b>Nenhum alimento é proibido</b><span>A regra rígida costuma gerar o efeito contrário. Pense em frequência e quantidade, não em culpa.</span></div></li>
+ </ol></section>
+
+ <section class="g" id="rotina"><h2>Hábitos que <em>sustentam</em></h2>
+ <p class="lead">Hábito novo pega quando é pequeno, fácil e ligado a algo que você já faz.</p>
+ <ol class="tips">
+  <li><div><b>Um hábito por vez</b><span>Escolha só um dos itens do rastreador para começar. Quando ficar automático, inclua outro.</span></div></li>
+  <li><div><b>Ancore no que já existe</b><span>Exemplo: “depois de escovar os dentes de manhã, bebo um copo de água”.</span></div></li>
+  <li><div><b>Caminhe depois das refeições</b><span>De 10 a 15 minutos ajudam o controle da glicose e a digestão.</span></div></li>
+  <li><div><b>Água à vista</b><span>Garrafa sempre por perto. Muitas vezes a “fome” no meio da tarde é sede.</span></div></li>
+  <li><div><b>Nunca falhe duas vezes</b><span>Errar um dia faz parte. O que importa é voltar no dia seguinte.</span></div></li>
+ </ol></section>
+
+ <section class="g" id="rastreador"><h2>Seus <em>7 dias</em></h2>
+ <p class="lead">Marque o que conseguiu cumprir em cada dia. As marcações ficam salvas neste aparelho.</p>
+ <div style="overflow-x:auto"><table class="tracker"><thead><tr><th>Hábito</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead>
+ <tbody>${habits.map((h,r)=>`<tr><td>${h}</td>${days.map((d,c)=>`<td><input type="checkbox" aria-label="${h}, dia ${c+1}" data-k="${r}-${c}" ${tr[r+'-'+c]?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ </section>
+
+ <div class="cta"><h2>Quer um plano <em>feito para você</em>?</h2>
+  <p>Este guia é o começo. Na consulta, olhamos seus exames, seus hormônios e sua rotina para montar um acompanhamento individual. Me chama no WhatsApp que eu te explico como funciona.</p>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Falar com a Dra. Manuela →</a>
+  <p style="margin:14px 0 0;font-size:14px">WhatsApp: (21) 99811-0807</p></div>
+
+ <p class="fine">Material educativo da Dra. Manuela Guerra, CRM-RJ 129122-0. Não substitui avaliação médica individual. Se você tem alguma condição de saúde ou usa medicamentos, converse com sua médica antes de mudar sua rotina.<br><button class="ghost" id="redo" style="font-size:13px;min-height:44px">Refazer as perguntas</button></p>
+ </div>`;
+ const resumo=Q.map((q,i)=>`• ${q.k==='obj'?'Objetivo':q.t.replace('?','')}: ${q.o[st.a[i]]}`).join('\n');
+ const msg=`Oi, Dra. Manuela! ${st.name?'Aqui é a '+st.name+'. ':''}Respondi o questionário do Guia de Hábitos e gostaria de saber mais sobre a consulta.\n\nMinhas respostas:\n${resumo}`;
+ document.getElementById('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+ app.querySelectorAll('.tracker input').forEach(x=>x.onchange=()=>{tr[x.dataset.k]=x.checked;try{localStorage.setItem('mg-tracker',JSON.stringify(tr))}catch(e){}});
+ document.getElementById('redo').onclick=()=>{st={name:st.name,i:-1,a:[null,null,null,null,null],sent:false,sw:false};save();intro()};
+ window.scrollTo({top:0});
+}
+
+st.i>=5&&st.a.every(x=>x!==null)?guide():st.i>=0?quiz():intro();
+}
+</script>
+</body>
+</html>
